@@ -11,10 +11,10 @@
     ]
   },
   {
-    "slug": "particle-morph",
-    "title": "Particle Morph",
+    "slug": "particles",
+    "title": "Particles",
     "desc": "40k particles flowing between a skull, a dragon, a torus knot and a sphere.",
-    "repo": "particle-morph",
+    "repo": "particles",
     "tags": [
       "Three.js",
       "GLSL",
