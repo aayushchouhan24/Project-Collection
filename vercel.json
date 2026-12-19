@@ -9,12 +9,29 @@
           "value": "public, max-age=0, must-revalidate"
         }
       ]
+    },
+    {
+      "source": "/p/ai-coder/(.*)",
+      "headers": [
+        {
+          "key": "Cross-Origin-Embedder-Policy",
+          "value": "require-corp"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        }
+      ]
     }
   ],
   "rewrites": [
     {
       "source": "/p/truecaller/:path((?!.*\\.).+)",
       "destination": "/p/truecaller/:path.html"
+    },
+    {
+      "source": "/p/ai-coder/agent/:path*",
+      "destination": "/p/ai-coder/index.html"
     }
   ]
 }
