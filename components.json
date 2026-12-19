@@ -46,7 +46,7 @@
     "slug": "liquid-distortion",
     "title": "Liquid Distortion",
     "desc": "Images that ripple like liquid under the cursor.",
-    "repo": "kuchEffect",
+    "repo": "liquid-distortion",
     "tags": [
       "Three.js",
       "GLSL"
@@ -144,7 +144,7 @@
     "slug": "sheryians-3d-hero",
     "title": "Sheryians 3D Hero",
     "desc": "Flip transition of a 3D model for a Sheryians hero page.",
-    "repo": "3d-model-transition",
+    "repo": "sheryians-3d-hero",
     "tags": [
       "Three.js",
       "GSAP"
