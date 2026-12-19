@@ -1,7 +1,11 @@
-# UI Components
+# Project Collection
 
-Three.js and GLSL UI components by [Aayush Chouhan](https://github.com/aayushchouhan24), each one running live.
+Static hosting for my smaller projects: Three.js effects and demo builds of apps. Each one lives at `/p/<slug>/`.
 
-Every component lives in its own repo. A GitHub Action in that repo builds it and commits the build to `components/<slug>/` here, and Vercel redeploys this site.
+Live: https://aayushchouhan-projects.vercel.app
 
-`components.json` lists the components shown on the gallery page.
+The effects stay in sync with their own repos: each has `.github/workflows/sync-ui-components.yml`, which builds it on push to `main` and copies the output into `p/<slug>/` here. Demo builds are plain static copies.
+
+---
+
+By [Aayush Chouhan](https://github.com/aayushchouhan24)

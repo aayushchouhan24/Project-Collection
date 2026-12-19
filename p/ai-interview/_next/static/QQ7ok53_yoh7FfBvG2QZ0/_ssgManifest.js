@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fadmin\u002Finterviews\u002F[id]","\u002Fadmin\u002Ftemplates\u002F[id]","\u002Fi\u002F[token]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()

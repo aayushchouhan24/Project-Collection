@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Attachment</title>
+<link rel="stylesheet" href="content/prism.css"><link rel="stylesheet" href="content/viewer.css"></head>
+<body>
+<script>
+// Demo page: stands in for a Discord CDN attachment. The extension's own viewer.js renders it.
+window.chrome = { storage: { local: { get: async () => ({}), set: async () => {} } }, runtime: { sendMessage: (_m, cb) => cb && cb({ ok: true }), lastError: null, getURL: (p) => p } };
+const SAMPLES = {
+  "bot.js": `import { Client, GatewayIntentBits } from "discord.js";\n\nconst client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages] });\n\n// reply to !ping with the round-trip time\nclient.on("messageCreate", async (msg) => {\n  if (msg.author.bot || msg.content !== "!ping") return;\n  const sent = await msg.reply("Pinging…");\n  await sent.edit(\`Pong: \${sent.createdTimestamp - msg.createdTimestamp} ms\`);\n});\n\nconst token = process.env.BOT_TOKEN;\nclient.login(token);\n`,
+  "config.json": `{"server":"Demo Guild","prefix":"!","modules":{"tickets":true,"levels":true,"automod":{"links":false,"spam":true,"caps":0.7}},"channels":{"welcome":"123456789012345678","logs":"234567890123456789"}}`,
+  "notes.md": `# Release notes\n\n## v2.0\n- **All file types**: code, data, docs, images, media and archives\n- Floating dock: download, copy, search, word wrap\n- Settings page with per-category toggles\n\n> Built as a Manifest V3 extension.\n\n\`\`\`bash\nnpm run build\n\`\`\`\n`,
+};
+const f = new URLSearchParams(location.search).get("f") || "bot.js";
+const media = { "screenshot.webp": "samples/screenshot.webp", "clip.mp4": "samples/clip.mp4" };
+window.DAV_URL = media[f] ? new URL(media[f], location.href).href : `https://cdn.discordapp.com/attachments/1/2/${f}`;
+if (SAMPLES[f]) { const pre = document.createElement("pre"); pre.textContent = SAMPLES[f]; document.body.append(pre); }
+</script>
+<script src="content/prism.js"></script>
+<script src="content/viewer.js"></script>
+</body>
+</html>

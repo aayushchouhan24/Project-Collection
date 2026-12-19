@@ -1,0 +1,6 @@
+1:"$Sreact.fragment"
+2:I[23563,["/p/recallos/_next/static/chunks/0.z-1hrkoxbr0.js","/p/recallos/_next/static/chunks/0n4z.7yu76je-.js","/p/recallos/_next/static/chunks/075-3ifrz37mc.js","/p/recallos/_next/static/chunks/131qm6nqrg5tg.js","/p/recallos/_next/static/chunks/0ljed_~21er4e.js","/p/recallos/_next/static/chunks/09t2isllljna7.js"],"default"]
+3:I[97367,["/p/recallos/_next/static/chunks/0.z-1hrkoxbr0.js","/p/recallos/_next/static/chunks/0n4z.7yu76je-.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{"collaborators":[{"_id":"c1","name":"Priya Sharma","relation":"Product Manager","role":"Product Manager","interactionCount":34},{"_id":"c2","name":"Rahul Verma","relation":"Backend Engineer","role":"Backend Engineer","interactionCount":27},{"_id":"c3","name":"Sara Khan","relation":"Designer","role":"Designer","interactionCount":19},{"_id":"c4","name":"Leo Martins","relation":"SRE","role":"SRE","interactionCount":12}]}],[["$","script","script-0",{"src":"/p/recallos/_next/static/chunks/0ljed_~21er4e.js","async":true}],["$","script","script-1",{"src":"/p/recallos/_next/static/chunks/09t2isllljna7.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"RAem1ku651BHeBSuNv4vX"}
+5:null

@@ -1,0 +1,4 @@
+:HL["/p/aws-cost/_next/static/css/85ba263fa78cfdfc.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"_not-found","h":96,"c":"$Q2"}]]
+0:{"b":"vPfTLoy37YZ8UTcVPtWwu","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

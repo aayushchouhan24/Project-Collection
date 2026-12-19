@@ -1,56 +1,53 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>UI Components · Aayush Chouhan</title>
-  <meta name="description" content="Three.js and GLSL UI components by Aayush Chouhan, each running live." />
-  <style>
-    :root { color-scheme: dark; --bg: #0b0b0d; --card: #141418; --line: #26262c; --text: #f2f2f4; --muted: #9a9aa3; }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, sans-serif; }
-    header { max-width: 1200px; margin: 0 auto; padding: 56px 24px 24px; }
-    h1 { margin: 0 0 8px; font-size: clamp(32px, 5vw, 52px); letter-spacing: -.02em; }
-    header p { margin: 0; color: var(--muted); max-width: 560px; }
-    header a { color: var(--text); }
-    main { max-width: 1200px; margin: 0 auto; padding: 16px 24px 64px; display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
-    .thumb { aspect-ratio: 16 / 10; display: block; background: #000; overflow: hidden; }
-    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
-    .card:hover .thumb img { transform: scale(1.03); }
-    .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-    h2 { margin: 0; font-size: 17px; }
-    .desc { margin: 0; color: var(--muted); font-size: 14px; flex: 1; }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
-    .tags span { font-size: 11px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); }
-    .links { display: flex; gap: 8px; }
-    .links a { flex: 1; text-align: center; padding: 8px; border-radius: 8px; border: 1px solid var(--line); color: var(--text); text-decoration: none; font-size: 13px; }
-    .links a.open { background: var(--text); color: var(--bg); border-color: var(--text); }
-    .links a:hover { filter: brightness(1.15); }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Collection · Aayush Chouhan</title>
+  <style>body{font:15px/1.7 system-ui,sans-serif;background:#0b0b0b;color:#ddd;max-width:640px;margin:40px auto;padding:0 20px}a{color:#f5d90a}</style>
 </head>
 <body>
-  <header>
-    <h1>UI Components</h1>
-    <p>Three.js and GLSL effects, each one running live. Every component has its own repo; a push there rebuilds it here. By <a href="https://github.com/aayushchouhan24">Aayush Chouhan</a>.</p>
-  </header>
-  <main id="grid"></main>
-  <script type="module">
-    const list = await fetch('components.json').then((r) => r.json());
-    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-    document.getElementById('grid').innerHTML = list.map((c) => `
-      <article class="card">
-        <a class="thumb" href="components/${c.slug}/"><img src="thumbs/${c.slug}.webp" alt="${esc(c.title)}" loading="lazy" /></a>
-        <div class="body">
-          <h2>${esc(c.title)}</h2>
-          <p class="desc">${esc(c.desc)}</p>
-          <div class="tags">${c.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
-          <div class="links">
-            <a class="open" href="components/${c.slug}/">Open</a>
-            <a href="https://github.com/aayushchouhan24/${c.repo}" target="_blank" rel="noopener">GitHub</a>
-          </div>
-        </div>
-      </article>`).join('');
-  </script>
+  <h1>Project Collection</h1>
+  <p>Hosting for my effects and demo builds. See them all with descriptions on my portfolio.</p>
+  <ul>
+    <li><a href="p/ai-coder/">AI Coder Agent</a></li>
+    <li><a href="p/ai-interview/">AI Interview</a></li>
+    <li><a href="p/avatarify/">Avatarify</a></li>
+    <li><a href="p/aws-cost/">AWS Cost</a></li>
+    <li><a href="p/bw-to-colour-brush/">B&amp;W to Colour Brush</a></li>
+    <li><a href="p/cyrba/">Can You Be Replaced By AI?</a></li>
+    <li><a href="p/cloth-waving/">Cloth Waving</a></li>
+    <li><a href="p/cutroom/">Cutroom</a></li>
+    <li><a href="p/devflow/">DevFlow</a></li>
+    <li><a href="p/devtube/">DevTube</a></li>
+    <li><a href="p/discord-viewer/">Discord Attachment Viewer</a></li>
+    <li><a href="p/quest-engine/">DiscordQuestEngine</a></li>
+    <li><a href="p/eink/">E-Ink Anime Display</a></li>
+    <li><a href="p/led-sync/">ESP32-S3 LED Sync</a></li>
+    <li><a href="p/ghostdock/">GhostDock</a></li>
+    <li><a href="p/gpu-trail/">GPU Trail</a></li>
+    <li><a href="p/hdri-street-view/">HDRI Street View</a></li>
+    <li><a href="p/image-optimizer/">Image Optimizer</a></li>
+    <li><a href="p/infinite-landing/">Infinite Landing Pages</a></li>
+    <li><a href="p/liquid-distortion/">Liquid Distortion</a></li>
+    <li><a href="p/m5webscreen/">M5WebScreen</a></li>
+    <li><a href="p/macropad-app/">MacroPad</a></li>
+    <li><a href="p/metaballs/">Metaballs</a></li>
+    <li><a href="p/particle-morph/">Particle Morph</a></li>
+    <li><a href="p/particle-video/">Particle Video</a></li>
+    <li><a href="p/prism-drape/">Prism Drape</a></li>
+    <li><a href="p/recallos/">RecallOS</a></li>
+    <li><a href="p/sheryjs2/">Shery.js 2</a></li>
+    <li><a href="p/sherycraft/">SheryCraft</a></li>
+    <li><a href="p/sheryians-3d-hero/">Sheryians 3D Hero</a></li>
+    <li><a href="p/steganography-hub/">Steganography Hub</a></li>
+    <li><a href="p/svg-camera-path/">SVG Camera Path</a></li>
+    <li><a href="p/text-twist/">Text Twist</a></li>
+    <li><a href="p/ticket-reimagined/">Ticket Reimagined</a></li>
+    <li><a href="p/truecaller/">Truecaller Clone</a></li>
+    <li><a href="p/tunnel-effect/">Tunnel Effect</a></li>
+    <li><a href="p/wanderbots/">Wanderbots</a></li>
+    <li><a href="p/wrap-position/">Wrap Position</a></li>
+  </ul>
 </body>
 </html>

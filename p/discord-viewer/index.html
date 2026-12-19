@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Discord Attachment Viewer demo</title>
+<style>
+  body { margin: 0; height: 100vh; display: grid; grid-template-rows: auto 1fr; background: #09090b; color: #fafafa; font: 14px system-ui, sans-serif; }
+  .bar { padding: 6px; text-align: center; background: #f5c518; color: #111; font-weight: 600; font-size: 12px; }
+  main { display: grid; grid-template-columns: 220px 1fr; min-height: 0; }
+  nav { border-right: 1px solid #27272a; padding: 14px; display: grid; align-content: start; gap: 6px; }
+  nav b { color: #a1a1aa; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+  button { all: unset; cursor: pointer; padding: 8px 10px; border-radius: 6px; color: #d4d4d8; }
+  button[aria-current="true"], button:hover { background: #27272a; color: #fff; }
+  iframe { width: 100%; height: 100%; border: 0; }
+</style></head>
+<body>
+<div class="bar">Discord Attachment Viewer: demo of the extension's viewer on sample attachments. The real one runs on Discord's CDN links.</div>
+<main>
+  <nav><b>Sample attachments</b></nav>
+  <iframe title="Attachment viewer"></iframe>
+</main>
+<script>
+const files = ["bot.js", "config.json", "notes.md", "screenshot.webp", "clip.mp4"];
+const nav = document.querySelector("nav"), frame = document.querySelector("iframe");
+const open = (f) => { frame.src = `view.html?f=${encodeURIComponent(f)}`; nav.querySelectorAll("button").forEach((b) => b.setAttribute("aria-current", b.textContent === f)); };
+files.forEach((f) => { const b = document.createElement("button"); b.textContent = f; b.onclick = () => open(f); nav.append(b); });
+open(files[0]);
+</script>
+</body>
+</html>

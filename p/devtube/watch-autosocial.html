@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevTube</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/devtube/styles.css" />
+  <link rel="stylesheet" href="css/devtube/components/nav.css" />
+<script src="demo.js"></script>
+</head>
+
+<body>
+  <script>
+    const formatNumber = num => num >= 1e6 ? (num / 1e6).toFixed(2) + "M" : num >= 1e3 ? (num / 1e3).toFixed(2) + "K" : Math.floor(num).toString()
+    const getTimestamp = (createdAt) => {
+      const now = new Date()
+      const timeDifference = now.getTime() - new Date(createdAt).getTime()
+      const minute = 60 * 1000
+      const hour = 60 * minute
+      const day = 24 * hour
+      const week = 7 * day
+      const month = 30 * day
+      const year = 365 * day
+
+      if (timeDifference < minute) {
+        const seconds = Math.floor(timeDifference / 1000)
+        return `${seconds} ${seconds === 1 ? "second" : "seconds"} ago`
+      } else if (timeDifference < hour) {
+        const minutes = Math.floor(timeDifference / minute)
+        return `${minutes} ${minutes === 1 ? "minute" : "minutes"} ago`
+      } else if (timeDifference < day) {
+        const hours = Math.floor(timeDifference / hour)
+        return `${hours} ${hours === 1 ? "hour" : "hours"} ago`
+      } else if (timeDifference < week) {
+        const days = Math.floor(timeDifference / day)
+        return `${days} ${days === 1 ? "day" : "days"} ago`
+      } else if (timeDifference < month) {
+        const weeks = Math.floor(timeDifference / week)
+        return `${weeks} ${weeks === 1 ? "week" : "weeks"} ago`
+      } else if (timeDifference < year) {
+        const months = Math.floor(timeDifference / month)
+        return `${months} ${months === 1 ? "month" : "months"} ago`
+      } else {
+        const years = Math.floor(timeDifference / year)
+        return `${years} ${years === 1 ? "year" : "years"} ago`
+      }
+    }
+  </script>
+
+  <main>
+    <div id="__popUpBG"></div>
+    <nav>
+  <div class="left">
+    <div class="menu-btn open-sidenav">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24">
+        <path d="M21 6H3V5h18v1zm0 5H3v1h18v-1zm0 6H3v1h18v-1z"></path>
+      </svg>
+    </div>
+    <a class="logo-box" href="/">
+      <svg class="logo" width="90" viewBox="0 0 90 20" xmlns="http://www.w3.org/2000/svg">
+        <path class="logo" d="M27.9727 3.12324C27.6435 1.89323 26.6768 0.926623 25.4468 0.597366C23.2197 1.78814e-07 14.285 0 14.285 0C14.285 0 5.35042 1.78814e-07 3.12323 0.597366C1.89323 0.926623 0.926623 1.89323 0.597366 3.12324C1.78814e-07 5.35042 0 10 0 10C0 10 1.78814e-07 14.6496 0.597366 16.8768C0.926623 18.1068 1.89323 19.0734 3.12323 19.4026C5.35042 20 14.285 20 14.285 20C14.285 20 23.2197 20 25.4468 19.4026C26.6768 19.0734 27.6435 18.1068 27.9727 16.8768C28.5701 14.6496 28.5701 10 28.5701 10C28.5701 10 28.5677 5.35042 27.9727 3.12324Z" />
+        <path d="M11.4253 14.2854L18.8477 10.0004L11.4253 5.71533V14.2854Z" />
+        <path d="M35.4463 18.5659L31.4109 18.5592V1.42456L35.408 1.43129C36.4176 1.43129 37.2899 1.77431 38.0248 2.46037C38.7629 3.14085 39.3316 4.12252 39.731 5.40539C40.1336 6.68267 40.3349 8.21375 40.3349 9.9986C40.3349 11.7835 40.1352 13.3173 39.7358 14.6002C39.3364 15.8775 38.7709 16.8592 38.0392 17.5452C37.3075 18.2257 36.4432 18.5659 35.4463 18.5659ZM34.0757 16.4726H35.0917C35.5774 16.4726 35.9912 16.336 36.333 16.0627C36.6781 15.7894 37.3873 14.7114 37.5662 14.0421C37.7484 13.3728 38.0593 11.7898 38.0593 10.5962C38.0593 9.40253 37.843 7.69114 37.843 7.69114C37.843 7.69114 37.6661 6.50571 37.2786 5.66569C36.9409 4.9335 36.4742 4.53273 36.3091 4.40545C35.9576 4.13214 35.5263 3.99549 35.015 3.99549H34.0757V16.4726Z" />
+        <path d="M43.7675 13.8712C43.7675 14.6755 43.791 15.2776 43.8381 15.6798C43.8851 16.0819 43.9839 16.3736 44.1344 16.5594C44.2849 16.7428 44.5154 16.8345 44.8282 16.8345C45.2492 16.8345 45.5408 16.6699 45.696 16.343C45.8536 16.0161 45.9383 15.4705 45.9524 14.7085L48.3842 14.8519C48.3983 14.9601 48.4053 15.1106 48.4053 15.3011C48.4053 16.4582 48.0878 17.3237 47.4552 17.8952C46.8226 18.4667 45.9265 18.7536 44.7694 18.7536C43.3795 18.7536 42.4058 18.3185 41.8484 17.446C41.2887 16.5735 41.0112 15.2259 41.0112 13.4008V11.2136C41.0112 9.33452 41.3005 7.96105 41.879 7.09558C42.4576 6.2301 43.4477 5.79736 44.8517 5.79736C45.8183 5.79736 46.5615 5.97375 47.0789 6.32888C47.5963 6.684 47.9608 7.23433 48.1725 7.98457C48.3842 8.7348 48.49 9.76961 48.49 11.0913V13.2362H43.7675V13.8712ZM44.125 7.96811C43.9815 8.14449 43.8875 8.43377 43.8381 8.83593C43.791 9.2381 43.7675 9.84722 43.7675 10.6657V11.5641H45.8301V10.6657C45.8301 9.86133 45.8019 9.25221 45.7478 8.83593C45.6937 8.41966 45.5949 8.12803 45.4514 7.95635C45.308 7.78702 45.0869 7.7 44.7882 7.7C44.4872 7.70235 44.2661 7.79172 44.125 7.96811Z" />
+        <path d="M57.0269 5.13513L55.0044 18.5905H52.9392H51.0206L49.0066 5.13513L51.8347 5.13904L52.9829 15.1024H53.0597L54.2027 5.13904L57.0269 5.13513Z" />
+        <path d="M64.3754 3.68758H61.5767V18.5629H58.818V3.68758H56.0193V1.42041H64.3754V3.68758Z" />
+        <path d="M71.1767 18.5634H68.9707L68.7261 17.03H68.665C68.0653 18.1871 67.1669 18.7656 65.9674 18.7656C65.1372 18.7656 64.5234 18.4928 64.1283 17.9496C63.7332 17.4039 63.5356 16.5526 63.5356 15.3955V6.03751H66.3555V15.2308C66.3555 15.7906 66.4166 16.188 66.5389 16.4256C66.6612 16.6631 66.8658 16.783 67.1528 16.783C67.3973 16.783 67.6325 16.7078 67.8583 16.5573C68.0841 16.4067 68.2487 16.2162 68.3592 15.9858V6.03516H71.1767V18.5634Z" />
+        <path d="M80.5089 8.0387C80.3372 7.24849 80.062 6.67699 79.6811 6.32186C79.3001 5.96674 78.7756 5.79035 78.1077 5.79035C77.5903 5.79035 77.1058 5.93616 76.6566 6.23014C76.2074 6.52412 75.8593 6.90747 75.6147 7.38489H75.5936V0.785645H72.8772V18.5608H75.2055L75.4924 17.3755H75.5536C75.7723 17.7988 76.0992 18.1304 76.5343 18.3774C76.9694 18.622 77.4539 18.7443 77.9854 18.7443C78.9379 18.7443 79.6411 18.3045 80.0903 17.4272C80.5395 16.5476 80.7652 15.1765 80.7652 13.3092V11.3266C80.7652 9.92722 80.6782 8.82892 80.5089 8.0387ZM77.9242 13.1492C77.9242 14.0617 77.8866 14.7767 77.8113 15.2941C77.7361 15.8115 77.6114 16.1808 77.4327 16.3971C77.2563 16.6158 77.0164 16.724 76.7177 16.724C76.4849 16.724 76.2709 16.6699 76.0733 16.5594C75.8758 16.4512 75.7159 16.2866 75.5936 16.0702V8.96062C75.6876 8.6196 75.8523 8.34209 76.0851 8.12337C76.3156 7.90465 76.5696 7.79646 76.84 7.79646C77.127 7.79646 77.348 7.90935 77.5033 8.13278C77.6608 8.35855 77.769 8.73485 77.8302 9.26636C77.8913 9.79787 77.9219 10.5528 77.9219 11.5335V13.1492H77.9242Z" />
+        <path d="M84.7656 13.8712C84.7656 14.6755 84.7891 15.2776 84.8362 15.6798C84.8832 16.0819 84.982 16.3736 85.1325 16.5594C85.283 16.7428 85.5135 16.8345 85.8263 16.8345C86.2473 16.8345 86.5389 16.6699 86.6941 16.343C86.8517 16.0161 86.9364 15.4705 86.9505 14.7085L89.3823 14.8519C89.3964 14.9601 89.4034 15.1106 89.4034 15.3011C89.4034 16.4582 89.0859 17.3237 88.4533 17.8952C87.8207 18.4667 86.9246 18.7536 85.7675 18.7536C84.3776 18.7536 83.4039 18.3185 82.8465 17.446C82.2868 16.5735 82.0093 15.2259 82.0093 13.4008V11.2136C82.0093 9.33452 82.2986 7.96105 82.8771 7.09558C83.4557 6.2301 84.4458 5.79736 85.8498 5.79736C86.8164 5.79736 87.5596 5.97375 88.077 6.32888C88.5944 6.684 88.9589 7.23433 89.1706 7.98457C89.3823 8.7348 89.4881 9.76961 89.4881 11.0913V13.2362H84.7656V13.8712ZM85.1231 7.96811C84.9796 8.14449 84.8856 8.43377 84.8362 8.83593C84.7891 9.2381 84.7656 9.84722 84.7656 10.6657V11.5641H86.8282V10.6657C86.8282 9.86133 86.8 9.25221 86.7459 8.83593C86.6918 8.41966 86.593 8.12803 86.4495 7.95635C86.3061 7.78702 86.085 7.7 85.7863 7.7C85.4853 7.70235 85.2642 7.79172 85.1231 7.96811Z" />
+      </svg>
+    </a>
+    <span class="country-code"> IN </span>
+  </div>
+
+  <div class="mid">
+    <div class="search">
+      <input type="text" placeholder="Search" name="" id="__search-input">
+      <div onclick="location.href='/search?search='+document.getElementById('__search-input').value" class="btn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path clip-rule=" evenodd" d="M16.296 16.996a8 8 0 11.707-.708l3.909 3.91-.707.707-3.909-3.909ZM18 11a7 7 0 11-14 0 7 7 0 0114 0Z" fill-rule="evenodd"></path>
+        </svg>
+      </div>
+    </div>
+    <div class="voice">
+      <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 0 24 24">
+        <path d="M12 3c-1.66 0-3 1.37-3 3.07v5.86c0 1.7 1.34 3.07 3 3.07s3-1.37 3-3.07V6.07C15 4.37 13.66 3 12 3zm6.5 9h-1c0 3.03-2.47 5.5-5.5 5.5S6.5 15.03 6.5 12h-1c0 3.24 2.39 5.93 5.5 6.41V21h2v-2.59c3.11-.48 5.5-3.17 5.5-6.41z"></path>
+      </svg>
+    </div>
+  </div>
+
+  <div class="right">
+    
+    <a href="/api/google" class="signin">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d=" M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 1c4.96 0 9 4.04 9 9 0 1.42-.34 2.76-.93 3.96-1.53-1.72-3.98-2.89-7.38-3.03A3.996 3.996 0 0016 9c0-2.21-1.79-4-4-4S8 6.79 8 9c0 1.97 1.43 3.6 3.31 3.93-3.4.14-5.85 1.31-7.38 3.03C3.34 14.76 3 13.42 3 12c0-4.96 4.04-9 9-9zM9 9c0-1.65 1.35-3 3-3s3 1.35 3 3-1.35 3-3 3-3-1.35-3-3zm3 12c-3.16 0-5.94-1.64-7.55-4.12C6.01 14.93 8.61 13.9 12 13.9c3.39 0 5.99 1.03 7.55 2.98C17.94 19.36 15.16 21 12 21z"></path>
+      </svg>
+      <span>Sign in</span>
+    </a>
+    
+  </div>
+
+</nav>
+
+<div class="cover"></div>
+
+<nav class="sidenav ">
+  <div class="left">
+    <div class="menu-btn close-sidenav">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24">
+        <path d="M21 6H3V5h18v1zm0 5H3v1h18v-1zm0 6H3v1h18v-1z"></path>
+      </svg>
+    </div>
+    <a href="/">
+      <svg class="logo" width="90" viewBox="0 0 90 20" xmlns="http://www.w3.org/2000/svg">
+        <path class="logo" d="M27.9727 3.12324C27.6435 1.89323 26.6768 0.926623 25.4468 0.597366C23.2197 1.78814e-07 14.285 0 14.285 0C14.285 0 5.35042 1.78814e-07 3.12323 0.597366C1.89323 0.926623 0.926623 1.89323 0.597366 3.12324C1.78814e-07 5.35042 0 10 0 10C0 10 1.78814e-07 14.6496 0.597366 16.8768C0.926623 18.1068 1.89323 19.0734 3.12323 19.4026C5.35042 20 14.285 20 14.285 20C14.285 20 23.2197 20 25.4468 19.4026C26.6768 19.0734 27.6435 18.1068 27.9727 16.8768C28.5701 14.6496 28.5701 10 28.5701 10C28.5701 10 28.5677 5.35042 27.9727 3.12324Z" />
+        <path d="M11.4253 14.2854L18.8477 10.0004L11.4253 5.71533V14.2854Z" />
+        <path d="M35.4463 18.5659L31.4109 18.5592V1.42456L35.408 1.43129C36.4176 1.43129 37.2899 1.77431 38.0248 2.46037C38.7629 3.14085 39.3316 4.12252 39.731 5.40539C40.1336 6.68267 40.3349 8.21375 40.3349 9.9986C40.3349 11.7835 40.1352 13.3173 39.7358 14.6002C39.3364 15.8775 38.7709 16.8592 38.0392 17.5452C37.3075 18.2257 36.4432 18.5659 35.4463 18.5659ZM34.0757 16.4726H35.0917C35.5774 16.4726 35.9912 16.336 36.333 16.0627C36.6781 15.7894 37.3873 14.7114 37.5662 14.0421C37.7484 13.3728 38.0593 11.7898 38.0593 10.5962C38.0593 9.40253 37.843 7.69114 37.843 7.69114C37.843 7.69114 37.6661 6.50571 37.2786 5.66569C36.9409 4.9335 36.4742 4.53273 36.3091 4.40545C35.9576 4.13214 35.5263 3.99549 35.015 3.99549H34.0757V16.4726Z" />
+        <path d="M43.7675 13.8712C43.7675 14.6755 43.791 15.2776 43.8381 15.6798C43.8851 16.0819 43.9839 16.3736 44.1344 16.5594C44.2849 16.7428 44.5154 16.8345 44.8282 16.8345C45.2492 16.8345 45.5408 16.6699 45.696 16.343C45.8536 16.0161 45.9383 15.4705 45.9524 14.7085L48.3842 14.8519C48.3983 14.9601 48.4053 15.1106 48.4053 15.3011C48.4053 16.4582 48.0878 17.3237 47.4552 17.8952C46.8226 18.4667 45.9265 18.7536 44.7694 18.7536C43.3795 18.7536 42.4058 18.3185 41.8484 17.446C41.2887 16.5735 41.0112 15.2259 41.0112 13.4008V11.2136C41.0112 9.33452 41.3005 7.96105 41.879 7.09558C42.4576 6.2301 43.4477 5.79736 44.8517 5.79736C45.8183 5.79736 46.5615 5.97375 47.0789 6.32888C47.5963 6.684 47.9608 7.23433 48.1725 7.98457C48.3842 8.7348 48.49 9.76961 48.49 11.0913V13.2362H43.7675V13.8712ZM44.125 7.96811C43.9815 8.14449 43.8875 8.43377 43.8381 8.83593C43.791 9.2381 43.7675 9.84722 43.7675 10.6657V11.5641H45.8301V10.6657C45.8301 9.86133 45.8019 9.25221 45.7478 8.83593C45.6937 8.41966 45.5949 8.12803 45.4514 7.95635C45.308 7.78702 45.0869 7.7 44.7882 7.7C44.4872 7.70235 44.2661 7.79172 44.125 7.96811Z" />
+        <path d="M57.0269 5.13513L55.0044 18.5905H52.9392H51.0206L49.0066 5.13513L51.8347 5.13904L52.9829 15.1024H53.0597L54.2027 5.13904L57.0269 5.13513Z" />
+        <path d="M64.3754 3.68758H61.5767V18.5629H58.818V3.68758H56.0193V1.42041H64.3754V3.68758Z" />
+        <path d="M71.1767 18.5634H68.9707L68.7261 17.03H68.665C68.0653 18.1871 67.1669 18.7656 65.9674 18.7656C65.1372 18.7656 64.5234 18.4928 64.1283 17.9496C63.7332 17.4039 63.5356 16.5526 63.5356 15.3955V6.03751H66.3555V15.2308C66.3555 15.7906 66.4166 16.188 66.5389 16.4256C66.6612 16.6631 66.8658 16.783 67.1528 16.783C67.3973 16.783 67.6325 16.7078 67.8583 16.5573C68.0841 16.4067 68.2487 16.2162 68.3592 15.9858V6.03516H71.1767V18.5634Z" />
+        <path d="M80.5089 8.0387C80.3372 7.24849 80.062 6.67699 79.6811 6.32186C79.3001 5.96674 78.7756 5.79035 78.1077 5.79035C77.5903 5.79035 77.1058 5.93616 76.6566 6.23014C76.2074 6.52412 75.8593 6.90747 75.6147 7.38489H75.5936V0.785645H72.8772V18.5608H75.2055L75.4924 17.3755H75.5536C75.7723 17.7988 76.0992 18.1304 76.5343 18.3774C76.9694 18.622 77.4539 18.7443 77.9854 18.7443C78.9379 18.7443 79.6411 18.3045 80.0903 17.4272C80.5395 16.5476 80.7652 15.1765 80.7652 13.3092V11.3266C80.7652 9.92722 80.6782 8.82892 80.5089 8.0387ZM77.9242 13.1492C77.9242 14.0617 77.8866 14.7767 77.8113 15.2941C77.7361 15.8115 77.6114 16.1808 77.4327 16.3971C77.2563 16.6158 77.0164 16.724 76.7177 16.724C76.4849 16.724 76.2709 16.6699 76.0733 16.5594C75.8758 16.4512 75.7159 16.2866 75.5936 16.0702V8.96062C75.6876 8.6196 75.8523 8.34209 76.0851 8.12337C76.3156 7.90465 76.5696 7.79646 76.84 7.79646C77.127 7.79646 77.348 7.90935 77.5033 8.13278C77.6608 8.35855 77.769 8.73485 77.8302 9.26636C77.8913 9.79787 77.9219 10.5528 77.9219 11.5335V13.1492H77.9242Z" />
+        <path d="M84.7656 13.8712C84.7656 14.6755 84.7891 15.2776 84.8362 15.6798C84.8832 16.0819 84.982 16.3736 85.1325 16.5594C85.283 16.7428 85.5135 16.8345 85.8263 16.8345C86.2473 16.8345 86.5389 16.6699 86.6941 16.343C86.8517 16.0161 86.9364 15.4705 86.9505 14.7085L89.3823 14.8519C89.3964 14.9601 89.4034 15.1106 89.4034 15.3011C89.4034 16.4582 89.0859 17.3237 88.4533 17.8952C87.8207 18.4667 86.9246 18.7536 85.7675 18.7536C84.3776 18.7536 83.4039 18.3185 82.8465 17.446C82.2868 16.5735 82.0093 15.2259 82.0093 13.4008V11.2136C82.0093 9.33452 82.2986 7.96105 82.8771 7.09558C83.4557 6.2301 84.4458 5.79736 85.8498 5.79736C86.8164 5.79736 87.5596 5.97375 88.077 6.32888C88.5944 6.684 88.9589 7.23433 89.1706 7.98457C89.3823 8.7348 89.4881 9.76961 89.4881 11.0913V13.2362H84.7656V13.8712ZM85.1231 7.96811C84.9796 8.14449 84.8856 8.43377 84.8362 8.83593C84.7891 9.2381 84.7656 9.84722 84.7656 10.6657V11.5641H86.8282V10.6657C86.8282 9.86133 86.8 9.25221 86.7459 8.83593C86.6918 8.41966 86.593 8.12803 86.4495 7.95635C86.3061 7.78702 86.085 7.7 85.7863 7.7C85.4853 7.70235 85.2642 7.79172 85.1231 7.96811Z" />
+      </svg>
+    </a>
+  </div>
+  <div class="section">
+    <a href="/" class="btn">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M4 21V10.08l8-6.96 8 6.96V21h-6v-6h-4v6H4z"></path>
+      </svg>
+      <span>Home</span>
+    </a>
+    <a href="/shorts" class="btn">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M10 14.65v-5.3L15 12l-5 2.65zm7.77-4.33-1.2-.5L18 9.06c1.84-.96 2.53-3.23 1.56-5.06s-3.24-2.53-5.07-1.56L6 6.94c-1.29.68-2.07 2.04-2 3.49.07 1.42.93 2.67 2.22 3.25.03.01 1.2.5 1.2.5L6 14.93c-1.83.97-2.53 3.24-1.56 5.07.97 1.83 3.24 2.53 5.07 1.56l8.5-4.5c1.29-.68 2.06-2.04 1.99-3.49-.07-1.42-.94-2.68-2.23-3.25zm-.23 5.86-8.5 4.5c-1.34.71-3.01.2-3.72-1.14-.71-1.34-.2-3.01 1.14-3.72l2.04-1.08v-1.21l-.69-.28-1.11-.46c-.99-.41-1.65-1.35-1.7-2.41-.05-1.06.52-2.06 1.46-2.56l8.5-4.5c1.34-.71 3.01-.2 3.72 1.14.71 1.34.2 3.01-1.14 3.72L15.5 9.26v1.21l1.8.74c.99.41 1.65 1.35 1.7 2.41.05 1.06-.52 2.06-1.46 2.56z"></path>
+      </svg>
+      <span>Shorts</span>
+    </a>
+    <a href="/subscriptions" class="btn">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M10 18v-6l5 3-5 3zm7-15H7v1h10V3zm3 3H4v1h16V6zm2 3H2v12h20V9zM3 10h18v10H3V10z"></path>
+      </svg>
+      <span>Subscriptions</span>
+    </a>
+    <hr>
+    <a href="/channel" class="title btn">
+      <span>You</span>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 15">
+        <path d="M4.97 12.65 9.62 8 4.97 3.35l.71-.71L11.03 8l-5.35 5.35-.71-.7z"></path>
+      </svg>
+    </a>
+    <a href="/channel" class="btn">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M4 20h14v1H3V6h1v14zM6 3v15h15V3H6zm2.02 14c.36-2.13 1.93-4.1 5.48-4.1s5.12 1.97 5.48 4.1H8.02zM11 8.5a2.5 2.5 0 015 0 2.5 2.5 0 01-5 0zm3.21 3.43A3.507 3.507 0 0017 8.5C17 6.57 15.43 5 13.5 5S10 6.57 10 8.5c0 1.69 1.2 3.1 2.79 3.43-3.48.26-5.4 2.42-5.78 5.07H7V4h13v13h-.01c-.38-2.65-2.31-4.81-5.78-5.07z"></path>
+      </svg>
+      <span>Your channel</span>
+    </a>
+    <a href="/channel" class="btn">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M14.97 16.95 10 13.87V7h2v5.76l4.03 2.49-1.06 1.7zM22 12c0 5.51-4.49 10-10 10S2 17.51 2 12h1c0 4.96 4.04 9 9 9s9-4.04 9-9-4.04-9-9-9C8.81 3 5.92 4.64 4.28 7.38c-.11.18-.22.37-.31.56L3.94 8H8v1H1.96V3h1v4.74c.04-.09.07-.17.11-.25.11-.22.23-.42.35-.63C5.22 3.86 8.51 2 12 2c5.51 0 10 4.49 10 10z"></path>
+      </svg>
+      <span>History</span>
+    </a>
+    <a href="/channel" class="btn">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M22 7H2v1h20V7zm-9 5H2v-1h11v1zm0 4H2v-1h11v1zm2 3v-8l7 4-7 4z"></path>
+      </svg>
+      <span>Playlist</span>
+    </a>
+    <a href="/channel" class="btn">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="m10 8 6 4-6 4V8zm11-5v18H3V3h18zm-1 1H4v16h16V4z"></path>
+      </svg>
+      <span>Your Videos</span>
+    </a>
+    <a href="/channel" class="btn">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M14.97 16.95 10 13.87V7h2v5.76l4.03 2.49-1.06 1.7zM12 3c-4.96 0-9 4.04-9 9s4.04 9 9 9 9-4.04 9-9-4.04-9-9-9m0-1c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2z"></path>
+      </svg>
+      <span>Watch Later</span>
+    </a>
+    <a href="/channel" class="btn">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M18.77,11h-4.23l1.52-4.94C16.38,5.03,15.54,4,14.38,4c-0.58,0-1.14,0.24-1.52,0.65L7,11H3v10h4h1h9.43 c1.06,0,1.98-0.67,2.19-1.61l1.34-6C21.23,12.15,20.18,11,18.77,11z M7,20H4v-8h3V20z M19.98,13.17l-1.34,6 C18.54,19.65,18.03,20,17.43,20H8v-8.61l5.6-6.06C13.79,5.12,14.08,5,14.38,5c0.26,0,0.5,0.11,0.63,0.3 c0.07,0.1,0.15,0.26,0.09,0.47l-1.52,4.94L13.18,12h1.35h4.23c0.41,0,0.8,0.17,1.03,0.46C19.92,12.61,20.05,12.86,19.98,13.17z"></path>
+      </svg>
+      <span>Liked Video</span>
+    </a>
+    <hr>
+    <div class="title">
+      <span>Explore</span>
+    </div>
+    <a href="/trending" class="btn">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" ">
+          <path d=" M19 3.87v9.77C19 17.7 15.86 21 12 21s-7-3.3-7-7.37v-.13c0-1.06.22-2.13.62-3.09.5-1.19 1.29-2.21 2.27-2.97.85-.66 1.83-1.14 2.87-1.65.39-.19.77-.38 1.15-.58.36-.19.72-.38 1.08-.56v3.22l1.55-1.04L19 3.87M20 2l-6 4V3c-.85.44-1.7.88-2.55 1.33-1.41.74-2.9 1.34-4.17 2.32-1.13.87-2.02 2.05-2.58 3.37-.46 1.09-.7 2.29-.7 3.48v.14C4 18.26 7.58 22 12 22s8-3.74 8-8.36V2zM9.45 12.89 14 10v5.7c0 1.82-1.34 3.3-3 3.3s-3-1.47-3-3.3c0-1.19.58-2.23 1.45-2.81z"></path>
+        </svg> </svg>
+      <span>Trending</span>
+    </a>
+    <a href="/category/live" class="btn">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M14 12c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zM8.48 8.45l-.71-.7C6.68 8.83 6 10.34 6 12s.68 3.17 1.77 4.25l.71-.71C7.57 14.64 7 13.39 7 12s.57-2.64 1.48-3.55zm7.75-.7-.71.71c.91.9 1.48 2.15 1.48 3.54s-.57 2.64-1.48 3.55l.71.71C17.32 15.17 18 13.66 18 12s-.68-3.17-1.77-4.25zM5.65 5.63l-.7-.71C3.13 6.73 2 9.24 2 12s1.13 5.27 2.95 7.08l.71-.71C4.02 16.74 3 14.49 3 12s1.02-4.74 2.65-6.37zm13.4-.71-.71.71C19.98 7.26 21 9.51 21 12s-1.02 4.74-2.65 6.37l.71.71C20.87 17.27 22 14.76 22 12s-1.13-5.27-2.95-7.08z"></path>
+      </svg>
+      <span>Live</span>
+    </a>
+    <a href="/category/gaming" class="btn">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M10 12H8v2H6v-2H4v-2h2V8h2v2h2v2zm7 .5c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5.67 1.5 1.5 1.5 1.5-.67 1.5-1.5zm3-3c0-.83-.67-1.5-1.5-1.5S17 8.67 17 9.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5zm-3.03-4.35-4.5 2.53-.49.27-.49-.27-4.5-2.53L3 7.39v6.43l8.98 5.04 8.98-5.04V7.39l-3.99-2.24m0-1.15 4.99 2.8v7.6L11.98 20 2 14.4V6.8L6.99 4l4.99 2.8L16.97 4z"></path>
+      </svg>
+      <span>Gaming</span>
+    </a>
+    <a href="/category/music" class="btn">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M12 4v9.38c-.73-.84-1.8-1.38-3-1.38-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V8h6V4h-7zM9 19c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm9-12h-5V5h5v2z"></path>
+      </svg>
+      <span>Music</span>
+    </a>
+    <a href="/category/news" class="btn">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M11 11v6H7v-6h4m1-1H6v8h6v-8zM3 3.03V21h14l4-4V3.03M20 4v11.99l-.01.01H16v3.99l-.01.01H4V4h16zm-2 4H6V6h12v2zm0 7h-5v-2h5v2zm0-3h-5v-2h5v2z"></path>
+      </svg>
+      <span>News</span>
+    </a>
+    <hr>
+    <a href="/settings" class="btn">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M12 9.5c1.38 0 2.5 1.12 2.5 2.5s-1.12 2.5-2.5 2.5-2.5-1.12-2.5-2.5 1.12-2.5 2.5-2.5m0-1c-1.93 0-3.5 1.57-3.5 3.5s1.57 3.5 3.5 3.5 3.5-1.57 3.5-3.5-1.57-3.5-3.5-3.5zM13.22 3l.55 2.2.13.51.5.18c.61.23 1.19.56 1.72.98l.4.32.5-.14 2.17-.62 1.22 2.11-1.63 1.59-.37.36.08.51c.05.32.08.64.08.98s-.03.66-.08.98l-.08.51.37.36 1.63 1.59-1.22 2.11-2.17-.62-.5-.14-.4.32c-.53.43-1.11.76-1.72.98l-.5.18-.13.51-.55 2.24h-2.44l-.55-2.2-.13-.51-.5-.18c-.6-.23-1.18-.56-1.72-.99l-.4-.32-.5.14-2.17.62-1.21-2.12 1.63-1.59.37-.36-.08-.51c-.05-.32-.08-.65-.08-.98s.03-.66.08-.98l.08-.51-.37-.36L3.6 8.56l1.22-2.11 2.17.62.5.14.4-.32c.53-.44 1.11-.77 1.72-.99l.5-.18.13-.51.54-2.21h2.44M14 2h-4l-.74 2.96c-.73.27-1.4.66-2 1.14l-2.92-.83-2 3.46 2.19 2.13c-.06.37-.09.75-.09 1.14s.03.77.09 1.14l-2.19 2.13 2 3.46 2.92-.83c.6.48 1.27.87 2 1.14L10 22h4l.74-2.96c.73-.27 1.4-.66 2-1.14l2.92.83 2-3.46-2.19-2.13c.06-.37.09-.75.09-1.14s-.03-.77-.09-1.14l2.19-2.13-2-3.46-2.92.83c-.6-.48-1.27-.87-2-1.14L14 2z"></path>
+      </svg>
+      <span>Settings</span>
+    </a>
+    <a href="/reports" class="btn">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="m13.18 4 .24 1.2.16.8H19v7h-5.18l-.24-1.2-.16-.8H6V4h7.18M14 3H5v18h1v-9h6.6l.4 2h7V5h-5.6L14 3z"></path>
+        </svg> </svg>
+      <span>Report History</span>
+    </a>
+    <a href="/category/news" class="btn">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M15.36 9.96c0 1.09-.67 1.67-1.31 2.24-.53.47-1.03.9-1.16 1.6l-.04.2H11.1l.03-.28c.14-1.17.8-1.76 1.47-2.27.52-.4 1.01-.77 1.01-1.49 0-.51-.23-.97-.63-1.29-.4-.31-.92-.42-1.42-.29-.59.15-1.05.67-1.19 1.34l-.05.28H8.57l.06-.42c.2-1.4 1.15-2.53 2.42-2.87 1.05-.29 2.14-.08 2.98.57.85.64 1.33 1.62 1.33 2.68zM12 18c.55 0 1-.45 1-1s-.45-1-1-1-1 .45-1 1 .45 1 1 1zm0-15c-4.96 0-9 4.04-9 9s4.04 9 9 9 9-4.04 9-9-4.04-9-9-9m0-1c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2z"></path>
+      </svg>
+      <span>Help</span>
+    </a>
+  </div>
+</nav>
+
+<script>
+  const menu = document.querySelector('.menu-container .menu')
+
+  document.addEventListener('click', (e) => !e.target.classList.contains('block') && menu?.classList.remove('open'))
+
+  document.querySelector('.menu-container .profile-pic')?.addEventListener('click', () => {
+    menu.classList.toggle('open')
+  })
+
+  document.querySelector('nav .open-sidenav').addEventListener('click', () => {
+    document.querySelector('.cover').classList.add('open')
+    document.querySelector('.sidenav').classList.add('open')
+  })
+  document.querySelector('nav .close-sidenav').addEventListener('click', () => {
+    document.querySelector('.cover').classList.remove('open')
+    document.querySelector('.sidenav').classList.remove('open')
+  })
+
+  document.querySelector('.cover').addEventListener('click', (e) => {
+    document.querySelector('.cover').classList.remove('open')
+    document.querySelector('.sidenav').classList.remove('open')
+  })
+</script>
+    <div class="main-body scrollable">
+      
+      <link rel="stylesheet" href="css/devtube/pages/player.css" />
+
+
+<div class="player-main">
+  <div class="left">
+    <div class="player-container" style="padding-top: 51.4%">
+      <iframe referrerpolicy="no-referrer" src="player.html?v=autosocial" loading="lazy" style="border: none" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;" allowfullscreen="true"></iframe>
+    </div>
+    <div class="top-fold">
+      <p class="title">AutoSocial: AI that turns live streams into clips</p>
+      <div class="action-bar">
+        <div class="start">
+          <div class="channel-avatar">
+            <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2288%22%20height%3D%2288%22%3E%3Crect%20width%3D%2288%22%20height%3D%2288%22%20fill%3D%22%23e53935%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20font-family%3D%22sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3EAC%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Channel Avatar" />
+          </div>
+          <div class="info">
+            <p class="channel-name">Aayush Chouhan</p>
+            <p class="subscribers">
+              12840
+              subscribers
+            </p>
+          </div>
+          <div class="subscribe-button-container">
+            <style>
+  .subscribe-btn-container {
+    height: 36px;
+    position: relative;
+  }
+
+  .subscribe-btn-container .subscribe.btn,
+  .subscribe-btn-container .subscribed .btn {
+    width: fit-content;
+    border: none;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    font-family: "Roboto", sans-serif;
+    padding: 0 16px;
+    height: 36px;
+    border-radius: 18px;
+  }
+
+  .subscribe-btn-container .subscribe.btn {
+    background: white;
+    color: var(--secondary-dark);
+  }
+
+  .subscribe-btn-container .subscribe.btn:hover {
+    background: var(--transparent-light-85);
+  }
+
+  .subscribe-btn-container .subscribe.btn:active {
+    background: var(--transparent-light-75);
+  }
+
+  .subscribe-btn-container .subscribed .btn {
+    appearance: none;
+    height: 36px;
+    background: var(--transparent-light-10);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .subscribe-btn-container .subscribed .btn:hover {
+    z-index: 5;
+    background: var(--transparent-light-15);
+  }
+
+  .subscribe-btn-container .subscribed .btn:active {
+    background: var(--transparent-light-25);
+  }
+
+  .subscribe-btn-container .subscribed .btn .icon {
+    margin-right: 6px;
+    margin-left: -6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+  }
+
+  .subscribe-btn-container .subscribed .btn .icon.menu {
+    margin-right: -6px;
+    margin-left: 6px;
+  }
+
+  .subscribe-btn-container .subscribed .btn .icon.menu svg {
+    height: 24px;
+    width: 24px;
+  }
+
+  .subscribe-btn-container .subscribed .btn .icon .off {
+    display: none;
+  }
+
+  .subscribe-btn-container .subscribed.silent .btn .icon .on {
+    display: none;
+  }
+
+  .subscribe-btn-container .subscribed.silent .btn .icon .off {
+    display: block;
+  }
+
+  .subscribe-btn-container .subscribed svg {
+    height: 30px;
+    width: 30px;
+    fill: white;
+  }
+
+  .subscribe-btn-container .subscribed .panel {
+    display: none;
+    margin-top: 5px;
+    width: fit-content;
+    border: none;
+    background: var(--secondary-dark);
+    padding: 10px 0;
+    border-radius: 10px;
+    font-size: 14px;
+    text-decoration: none;
+    flex-direction: column;
+    justify-content: center;
+    position: fixed;
+    z-index: 15;
+    box-shadow: var(--shadow-color) 0px 3px 8px;
+  }
+
+  .subscribe-btn-container .subscribed .checkbox:checked+.panel {
+    display: flex;
+  }
+
+  .subscribe-btn-container .subscribed .panel .option {
+    padding: 7px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 150px;
+  }
+
+  .subscribe-btn-container .subscribed .panel .option:hover {
+    background-color: var(--transparent-light-10);
+  }
+
+  .subscribe-btn-container .subscribed .panel .option:active,
+  .subscribe-btn-container .subscribed.silent .panel .option.silent,
+  .subscribe-btn-container .subscribed .panel .option.notification {
+    background-color: var(--transparent-light-15);
+  }
+
+  .subscribe-btn-container .subscribed.silent .panel .option.notification {
+    background-color: transparent;
+  }
+
+  .subscribe-btn-container .subscribed .panel .option span {
+    margin-left: 5px;
+  }
+
+  .subscribe-btn-container .subscription.is-subscribed .subscribed {
+    display: block;
+  }
+
+  .subscribe-btn-container .subscription .subscribed {
+    display: none;
+  }
+
+  .subscribe-btn-container .subscription.is-subscribed .subscribe {
+    display: none;
+  }
+</style>
+
+<div class="subscribe-btn-container">
+  <div class="subscription ">
+    <button onclick="subscribe('aayush')" class="subscribe btn">Subscribe</button>
+    <label class="subscribed ">
+      <div class="btn">
+        <div class="icon">
+          <svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
+            <path class="on" d="M41.5 74.411H54.5C54.5 77.924 51.575 80.799 48 80.799C44.425 80.799 41.5 77.924 41.5 74.411ZM70.75 67.29L64.25 61.286V43.816C64.25 35.928 60.382 29.892 54.077 27.529C49.982 25.836 45.498 25.932 41.598 27.625C35.488 30.052 31.75 36.056 31.75 43.816V61.286L25.25 67.29V68.024H70.75V67.29ZM74 65.948V71.218H22V65.948L28.5 59.944V43.497C28.5 34.171 33.57 26.826 41.5 24.399V23.186C41.5 18.651 46.342 15.202 51.217 17.565C53.33 18.587 54.5 20.855 54.5 23.186V24.431C62.43 26.826 67.5 34.204 67.5 43.529V59.976L74 65.948Z" />
+            <path class="off" d="M21.5578 20.3146L19.2791 22.5933L30.6076 33.9219C29.2729 36.7866 28.5567 40.0745 28.5567 43.6553V60.4203L22.0461 66.5403V71.9116H68.5648L74.5871 77.934L76.8984 75.6227L21.5578 20.3146ZM25.3014 68.6563V67.9075L31.8121 61.7875V43.9809C31.8121 41.2138 32.3004 38.7072 33.1468 36.4936L65.3094 68.6563H25.3014ZM41.5781 75.1669H54.5994C54.5994 78.7478 51.6696 81.6776 48.0887 81.6776C44.5079 81.6776 41.5781 78.7478 41.5781 75.1669ZM39.2342 28.7785L36.9555 26.4997C38.3553 25.5557 39.8853 24.7419 41.5781 24.221V22.9514C41.5781 18.3289 46.4285 14.8131 51.3115 17.222C53.4275 18.2638 54.5994 20.575 54.5994 22.9514V24.221C62.5424 26.6625 67.6207 34.1823 67.6207 43.6879V57.165L64.3654 53.9096V43.9809C64.3654 35.9402 60.4915 29.7876 54.1762 27.3787C50.0745 25.6534 45.5821 25.751 41.6757 27.4763C40.7968 27.8344 40.0155 28.2576 39.2342 28.7785Z" />
+          </svg>
+        </div>
+
+        <span>Subscribed</span>
+
+        <div class="icon menu">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="m18 9.28-6.35 6.35-6.37-6.35.72-.71 5.64 5.65 5.65-5.65z"></path>
+          </svg>
+        </div>
+      </div>
+
+      <input class="checkbox" type="checkbox" hidden>
+
+      <div class="panel">
+        <div onclick="notification('aayush')" class="option notification">
+          <svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
+            <path d="M41.5 74.411H54.5C54.5 77.924 51.575 80.799 48 80.799C44.425 80.799 41.5 77.924 41.5 74.411ZM70.75 67.29L64.25 61.286V43.816C64.25 35.928 60.382 29.892 54.077 27.529C49.982 25.836 45.498 25.932 41.598 27.625C35.488 30.052 31.75 36.056 31.75 43.816V61.286L25.25 67.29V68.024H70.75V67.29ZM74 65.948V71.218H22V65.948L28.5 59.944V43.497C28.5 34.171 33.57 26.826 41.5 24.399V23.186C41.5 18.651 46.342 15.202 51.217 17.565C53.33 18.587 54.5 20.855 54.5 23.186V24.431C62.43 26.826 67.5 34.204 67.5 43.529V59.976L74 65.948Z" />
+          </svg>
+          <span>Notification</span>
+        </div>
+        <div onclick="silent('aayush')" class="option silent">
+          <svg width="96" height="96" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21.5578 20.3146L19.2791 22.5933L30.6076 33.9219C29.2729 36.7866 28.5567 40.0745 28.5567 43.6553V60.4203L22.0461 66.5403V71.9116H68.5648L74.5871 77.934L76.8984 75.6227L21.5578 20.3146ZM25.3014 68.6563V67.9075L31.8121 61.7875V43.9809C31.8121 41.2138 32.3004 38.7072 33.1468 36.4936L65.3094 68.6563H25.3014ZM41.5781 75.1669H54.5994C54.5994 78.7478 51.6696 81.6776 48.0887 81.6776C44.5079 81.6776 41.5781 78.7478 41.5781 75.1669ZM39.2342 28.7785L36.9555 26.4997C38.3553 25.5557 39.8853 24.7419 41.5781 24.221V22.9514C41.5781 18.3289 46.4285 14.8131 51.3115 17.222C53.4275 18.2638 54.5994 20.575 54.5994 22.9514V24.221C62.5424 26.6625 67.6207 34.1823 67.6207 43.6879V57.165L64.3654 53.9096V43.9809C64.3654 35.9402 60.4915 29.7876 54.1762 27.3787C50.0745 25.6534 45.5821 25.751 41.6757 27.4763C40.7968 27.8344 40.0155 28.2576 39.2342 28.7785Z" />
+          </svg>
+          <span>Silent</span>
+        </div>
+        <div onclick="unsubscribe('aayush')" class="option">
+          <svg width="96" height="96" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M51.8767 47.7609C58.2317 46.5992 63.0834 41.0301 63.0834 34.3334C63.0834 26.7826 56.9675 20.6667 49.4167 20.6667C41.8659 20.6667 35.75 26.7826 35.75 34.3334C35.75 41.0301 40.6017 46.5992 46.9567 47.7609C28.1309 48.7176 18.6667 60.8467 18.6667 75.3334H80.1667C80.1667 60.8467 70.7025 48.7176 51.8767 47.7609ZM39.1667 34.3334C39.1667 28.6959 43.7792 24.0834 49.4167 24.0834C55.0542 24.0834 59.6667 28.6959 59.6667 34.3334C59.6667 39.9709 55.0542 44.5834 49.4167 44.5834C43.7792 44.5834 39.1667 39.9709 39.1667 34.3334ZM49.4167 51.0751C67.6275 51.0751 75.2467 61.2909 76.545 71.9167H22.2884C23.5867 61.2909 31.2059 51.0751 49.4167 51.0751ZM28.9167 48.0001H11.8334V44.5834H28.9167V48.0001Z" />
+          </svg>
+          <span>Unsubscribed</span>
+        </div>
+      </div>
+    </label>
+  </div>
+</div>
+
+<script>
+  const subscriptionContainer = document.querySelector('.subscribe-btn-container .subscription')
+  const subscriptionIcon = document.querySelector('.subscribe-btn-container .subscription .subscribed .btn .icon')
+  const subscribedContainer = document.querySelector('.subscribe-btn-container .subscription .subscribed')
+
+  async function subscribe(uid) {
+    if (!!!``) return showSignInPopUp(document.querySelector('.subscribe-btn-container'), {
+      title: 'Want to subscribe to this channel?',
+      message: 'Sign in to subscribe to this channel.'
+    })
+    try {
+      const response = await fetch(`/api/subscribe/${uid}`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json'
+        }
+      });
+      const data = await response.json();
+      subscriptionContainer.classList.add('is-subscribed');
+    } catch (error) {
+      console.error('Error:', error);
+    }
+  }
+  async function unsubscribe(uid) {
+    try {
+      const response = await fetch(`/api/unsubscribe/${uid}`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json'
+        }
+      });
+      const data = await response.json();
+      subscriptionContainer.classList.remove('is-subscribed');
+    } catch (error) {
+      console.error('Error:', error);
+    }
+  }
+  async function notification(uid) {
+    try {
+      const response = await fetch(`/api/notification/${uid}/notification`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json'
+        }
+      });
+      const data = await response.json();
+      subscribedContainer.classList.remove('silent');
+    } catch (error) {
+      console.error('Error:', error);
+    }
+  }
+  async function silent(uid) {
+    try {
+      const response = await fetch(`/api/notification/${uid}/silent`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json'
+        }
+      });
+      const data = await response.json();
+      subscribedContainer.classList.add('silent');
+    } catch (error) {
+      console.error('Error:', error);
+    }
+  }
+</script>
+          </div>
+        </div>
+        <div class="end">
+          <div class="reaction btn ">
+            <div onclick="react('like')" class="like btns">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path class="outlined" d="M7.00005 20H8.00005H17.4301C18.5001 20 19.4101 19.33 19.6201 18.39L20.9601 12.39C21.2301 11.15 20.1801 10 18.7701 10H14.5401L16.0601 5.06C16.3801 4.03 15.5401 3 14.3801 3C13.8001 3 13.2401 3.24 12.8601 3.65L7.00005 10H3.00005V20L7.00005 20ZM13.6001 4.33C13.7901 4.12 14.0801 4 14.3801 4C14.6401 4 14.8801 4.11 15.0101 4.3C15.0801 4.4 15.1601 4.56 15.1001 4.77L13.5801 9.71L13.1801 11L14.5401 11H18.7701C19.1801 11 19.5701 11.17 19.8001 11.46C19.9201 11.61 20.0501 11.86 19.9801 12.18L18.6401 18.18C18.5401 18.65 18.0301 19 17.4301 19H8.00005L8.00005 10.39L13.6001 4.33ZM4.00005 11H7.00005L7.00005 19L4.00005 19V11Z" />
+                <path class="filled" d="M17.4486 20.9508H8.01857L8.01857 9.86722L12.8786 4.60084C13.2586 4.19084 13.8186 3.95084 14.3986 3.95084C15.5586 3.95084 16.3986 4.98084 16.0786 6.01084L14.5586 10.9508H18.7886C20.1986 10.9508 21.2486 12.1008 20.9786 13.3408L19.6386 19.3408C19.4286 20.2808 18.5186 20.9508 17.4486 20.9508ZM7.01857 10.9508H3.01857V20.9508L7.01857 20.9508L7.01857 10.9508Z" />
+              </svg>
+              <span> 7.75K </span>
+            </div>
+            <div class="bar"></div>
+            <div onclick="react('dislike')" class="dislike btns">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path class="outlined" d="M17.0025 3H16.0025H6.57251C5.50251 3 4.59251 3.67 4.38251 4.61L3.04251 10.61C2.77251 11.85 3.82251 13 5.23251 13H9.46251L7.94251 17.94C7.62251 18.97 8.46251 20 9.62251 20C10.2025 20 10.7625 19.76 11.1425 19.35L17.0025 13H21.0025V3H17.0025ZM10.4025 18.67C10.2125 18.88 9.92251 19 9.62251 19C9.36251 19 9.12251 18.89 8.99251 18.7C8.92251 18.6 8.84251 18.44 8.90251 18.23L10.4225 13.29L10.8225 12H9.46251H5.23251C4.82251 12 4.43251 11.83 4.20251 11.54C4.08251 11.39 3.95251 11.14 4.02251 10.82L5.36251 4.82C5.46251 4.35 5.97251 4 6.57251 4H16.0025V12.61L10.4025 18.67ZM20.0025 12H17.0025V4H20.0025V12Z" />
+                <path class="filled" d="M6.55144 3.04916H15.9814V14.1328L11.1214 19.3992C10.7414 19.8092 10.1814 20.0492 9.60144 20.0492C8.44144 20.0492 7.60144 19.0192 7.92144 17.9892L9.44144 13.0492H5.21144C3.80144 13.0492 2.75144 11.8992 3.02144 10.6592L4.36144 4.65916C4.57144 3.71916 5.48144 3.04916 6.55144 3.04916ZM16.9814 13.0492H20.9814V3.04916H16.9814V13.0492Z" />
+              </svg>
+            </div>
+          </div>
+          <div class="share btn">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M15 5.63 20.66 12 15 18.37V14h-1c-3.96 0-7.14 1-9.75 3.09 1.84-4.07 5.11-6.4 9.89-7.1l.86-.13V5.63M14 3v6C6.22 10.13 3.11 15.33 2 21c2.78-3.97 6.44-6 12-6v6l8-9-8-9z"></path>
+            </svg>
+            <span>Share</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="description less">
+      <div class="info-container">
+        <span>240.12K views</span>
+        <span>9 Dec 2026</span>
+        <span class="hash-tags">
+          
+          <a href="/hashtag/ai">#ai</a>
+          
+          <a href="/hashtag/ffmpeg">#ffmpeg</a>
+          
+        </span>
+      </div>
+      <div class="description-container">
+        <span>
+          Highlight detection and editing with Claude. <span class="hashTags">#ai</span> <span class="hashTags">#ffmpeg</span><span class="rest"></span>
+        </span>
+        <div class="channel">
+          <div class="channel-avatar">
+            <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2288%22%20height%3D%2288%22%3E%3Crect%20width%3D%2288%22%20height%3D%2288%22%20fill%3D%22%23e53935%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20font-family%3D%22sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3EAC%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Channel Avatar" />
+          </div>
+          <div class="info">
+            <p class="channel-name">Aayush Chouhan</p>
+            <p class="subscribers">
+              12840
+              subscribers
+            </p>
+          </div>
+        </div>
+        <div class="channel-buttons">
+          <div class="btns">
+            <a href="/channel/aayush/videos" class="btn">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="m10 8 6 4-6 4V8zm11-5v18H3V3h18zm-1 1H4v16h16V4z"></path>
+              </svg>
+              <span>Videos</span>
+            </a>
+            <a href="/channel/aayush/about" class="btn">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M4 20h14v1H3V6h1v14zM6 3v15h15V3H6zm2.02 14c.36-2.13 1.93-4.1 5.48-4.1s5.12 1.97 5.48 4.1H8.02zM11 8.5a2.5 2.5 0 015 0 2.5 2.5 0 01-5 0zm3.21 3.43A3.507 3.507 0 0017 8.5C17 6.57 15.43 5 13.5 5S10 6.57 10 8.5c0 1.69 1.2 3.1 2.79 3.43-3.48.26-5.4 2.42-5.78 5.07H7V4h13v13h-.01c-.38-2.65-2.31-4.81-5.78-5.07z"></path>
+              </svg>
+              <span>About</span>
+            </a>
+          </div>
+          <div class="dot"></div>
+        </div>
+      </div>
+
+      <div onclick="toggleLessDescription()" class="more-btn"></div>
+    </div>
+    <div class="comments-section">
+      <span class="comments-count">4 Comments</span>
+      <div onclick="loginRedirect()" class="comment">
+        <img class="channel-avatar" src="https://ik.imagekit.io/technoaayush/Const/Frame_uXaqMEf0Bt.png" alt="">
+        <div class="input">
+          <textarea name="comment" minlength="5000" maxlength="5000" placeholder="Add a comment..." class="textbox scrollable " onInput="this.style.height='1px'; this.style.height = (this.scrollHeight)+'px';"></textarea>
+          <div class="line">
+            <div class="big"></div>
+            <div class="btns-container">
+              <div class="spacer"></div>
+              <div class="btns">
+                <div onclick="cancelComment()" class="cancel">Cancel</div>
+                <div onclick="comment()" class="comment">Comment</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="comments">
+      </div>
+      <div id="sentinel"></div>
+    </div>
+  </div>
+  <div class="right"></div>
+
+  <template class="comment-template" style="display: none;">
+    <div class="comment">
+      <img class="channel-avatar" src="" alt="">
+      <div class="side">
+        <div class="channel-info">
+          <div class="handel"></div>
+          <div class="timestamp"></div>
+        </div>
+        <div class="comment-text"></div>
+        <div class="action-bar">
+          <div class="reaction btn">
+            <div class="like btns">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <!-- SVG paths for like button -->
+                <path class="outlined" d="M7.00005 20H8.00005H17.4301C18.5001 20 19.4101 19.33 19.6201 18.39L20.9601 12.39C21.2301 11.15 20.1801 10 18.7701 10H14.5401L16.0601 5.06C16.3801 4.03 15.5401 3 14.3801 3C13.8001 3 13.2401 3.24 12.8601 3.65L7.00005 10H3.00005V20L7.00005 20ZM13.6001 4.33C13.7901 4.12 14.0801 4 14.3801 4C14.6401 4 14.8801 4.11 15.0101 4.3C15.0801 4.4 15.1601 4.56 15.1001 4.77L13.5801 9.71L13.1801 11L14.5401 11H18.7701C19.1801 11 19.5701 11.17 19.8001 11.46C19.9201 11.61 20.0501 11.86 19.9801 12.18L18.6401 18.18C18.5401 18.65 18.0301 19 17.4301 19H8.00005L8.00005 10.39L13.6001 4.33ZM4.00005 11H7.00005L7.00005 19L4.00005 19V11Z" />
+                <path class="filled" d="M17.4486 20.9508H8.01857L8.01857 9.86722L12.8786 4.60084C13.2586 4.19084 13.8186 3.95084 14.3986 3.95084C15.5586 3.95084 16.3986 4.98084 16.0786 6.01084L14.5586 10.9508H18.7886C20.1986 10.9508 21.2486 12.1008 20.9786 13.3408L19.6386 19.3408C19.4286 20.2808 18.5186 20.9508 17.4486 20.9508ZM7.01857 10.9508H3.01857V20.9508L7.01857 20.9508L7.01857 10.9508Z" />
+              </svg>
+              <span class="likes"></span>
+            </div>
+            <div class="bar"></div>
+            <div class="dislike btns">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <!-- SVG paths for dislike button -->
+                <path class="outlined" d="M17.0025 3H16.0025H6.57251C5.50251 3 4.59251 3.67 4.38251 4.61L3.04251 10.61C2.77251 11.85 3.82251 13 5.23251 13H9.46251L7.94251 17.94C7.62251 18.97 8.46251 20 9.62251 20C10.2025 20 10.7625 19.76 11.1425 19.35L17.0025 13H21.0025V3H17.0025ZM10.4025 18.67C10.2125 18.88 9.92251 19 9.62251 19C9.36251 19 9.12251 18.89 8.99251 18.7C8.92251 18.6 8.84251 18.44 8.90251 18.23L10.4225 13.29L10.8225 12H9.46251H5.23251C4.82251 12 4.43251 11.83 4.20251 11.54C4.08251 11.39 3.95251 11.14 4.02251 10.82L5.36251 4.82C5.46251 4.35 5.97251 4 6.57251 4H16.0025V12.61L10.4025 18.67ZM20.0025 12H17.0025V4H20.0025V12Z" />
+                <path class="filled" d="M6.55144 3.04916H15.9814V14.1328L11.1214 19.3992C10.7414 19.8092 10.1814 20.0492 9.60144 20.0492C8.44144 20.0492 7.60144 19.0192 7.92144 17.9892L9.44144 13.0492H5.21144C3.80144 13.0492 2.75144 11.8992 3.02144 10.6592L4.36144 4.65916C4.57144 3.71916 5.48144 3.04916 6.55144 3.04916ZM16.9814 13.0492H20.9814V3.04916H16.9814V13.0492Z" />
+              </svg>
+            </div>
+          </div>
+          <div class="reply">Reply</div>
+        </div>
+        <div class="comment reply-comment">
+          <img class="channel-avatar-mini" src="https://ik.imagekit.io/technoaayush/Const/Frame_uXaqMEf0Bt.png" alt="">
+          <div class="input">
+            <textarea name="comment" placeholder="Add a comment..." class="textbox scrollable " onInput="this.style.height='1px'; this.style.height = (this.scrollHeight)+'px';"></textarea>
+            <div class="line">
+              <div class="big"></div>
+              <div class="btns-container">
+                <div class="spacer"></div>
+                <div class="btns">
+                  <div class="cancel">Cancel</div>
+                  <div class="comment">Reply</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+</div>
+
+<script>
+  const isHandlingReaction = false
+  const reaction = document.querySelector('.player-main .top-fold .action-bar .end .reaction')
+  const likesCount = document.querySelector('.player-main .top-fold .action-bar .end .reaction .like span')
+  const commentInput = document.querySelector('.player-main .comments-section .comment .input textarea')
+  const commentCount = document.querySelector('.player-main .comments-section .comments-count')
+  const commentsContainer = document.querySelector('.player-main .comments-section .comments')
+
+  let page = 1;
+  const limit = 10;
+
+  if (!!!``) document.querySelector('.player-main .comments-section .comment ').classList.add('not-logged')
+
+  async function react(action) {
+    if (!!!``) return showSignInPopUp(reaction, {
+      title: 'Want to react to this video?',
+      message: 'Sign in to react to this video.'
+    })
+    if (!!!``) return
+    if (isHandlingReaction) return
+    try {
+      const response = await fetch(`/watch/react/v3?action=${action}`, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+      const {
+        likes
+      } = await response.json();
+
+      reaction.classList.remove(action === 'dislike' ? 'like' : 'dislike')
+
+      reaction.classList.toggle(action)
+      likesCount.textContent = likes
+
+    } catch (error) {
+      console.error("Error:", error);
+    }
+  }
+
+  function toggleLessDescription() {
+    document.querySelector('.player-main .left .description').classList.toggle('less')
+  }
+
+  function cancelComment() {
+    commentInput.value = ''
+  }
+
+  function toggleReply(id) {
+    if (!!!``) return loginRedirect()
+    document.querySelector(`#id${id} .comment.reply-comment textarea`).value = ''
+    document.querySelector(`#id${id} .comment.reply-comment`).classList.toggle('open')
+  }
+
+  async function comment() {
+    if (!!!``) return loginRedirect()
+    if (commentInput.value.trim() === '') return
+    try {
+      const response = await fetch(`/channel/videos/comment/v3`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          text: commentInput.value
+        }),
+      });
+
+      const {
+        comments,
+        comment
+      } = await response.json();
+
+      commentCount.textContent = `${comments} Comments`
+      renderComments(comment, true)
+      cancelComment()
+
+    } catch (error) {
+      console.error("Error:", error);
+    }
+  }
+
+  function renderComments(comments, isNew) {
+    comments.forEach(comment => {
+      const commentElement = document.createElement('div')
+
+      const template = document.querySelector('.comment-template');
+      const clone = document.importNode(template, true).content;
+
+      clone.querySelector('.comment').id = 'id' + comment._id;
+      clone.querySelector('.channel-avatar').src = isNew ? '' : comment.channel.logoURL;
+      clone.querySelector('.handel').textContent = '@' + isNew ? '' : comment.channel.handle;
+      clone.querySelector('.timestamp').textContent = getTimestamp(comment.postedDate);
+      clone.querySelector('.comment-text').textContent = comment.text
+      clone.querySelector('.like .likes').textContent = formatNumber(comment.likes.length)
+
+      const channelId = ''
+
+
+      if (channelId)
+        clone.querySelector('.reaction').classList.add(comment.likes.includes(channelId) ? 'like' : comment.dislikes.includes(channelId) ? 'dislike' : 'none')
+      clone.querySelector('.like svg').setAttribute('onclick', `reactComment('like', '${comment._id}')`)
+      clone.querySelector('.dislike svg').setAttribute('onclick', `reactComment('dislike', '${comment._id}')`)
+
+      clone.querySelector('.comment.reply-comment .cancel').setAttribute('onclick', `toggleReply('${comment._id}')`)
+      clone.querySelector('.reply').setAttribute('onclick', `toggleReply('${comment._id}')`)
+
+      if (isNew) commentsContainer.insertBefore(clone, commentsContainer.firstChild);
+      else commentsContainer.appendChild(clone)
+
+    });
+  }
+
+  async function reactComment(action, id) {
+    if (!!!``) return loginRedirect()
+    if (isHandlingReaction) return
+    try {
+      const response = await fetch(`/comment/react/${id}?action=${action}`, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+      const {
+        error,
+        likes
+      } = await response.json();
+
+      const reaction = document.querySelector(`#id${id} .reaction`)
+
+      reaction.className = 'reaction'
+      reaction.classList.toggle(action)
+
+      document.querySelector(`#id${id} .like .likes`).textContent = likes
+
+    } catch (error) {
+      console.error("Error:", error);
+    }
+  }
+
+  const fetchComments = async () => {
+    try {
+      const response = await fetch(`/channel/videos/v3/comments?page=${page}&limit=${limit}`);
+      const comments = await response.json();
+
+
+      // Render comments to UI (e.g., append to existing comments list)
+      renderComments(comments);
+
+      page++; // Increment page for next request
+    } catch (error) {
+      console.error('Error fetching comments:', error);
+    }
+  };
+
+  const sentinel = document.getElementById('sentinel');
+  const observer = new IntersectionObserver(async (entries) => {
+    if (entries[0].isIntersecting) {
+      await fetchComments();
+    }
+  });
+
+  observer.observe(sentinel);
+
+  fetchComments();
+</script>
+    </div>
+  </main>
+
+  
+
+  <script>
+    const popUpBG = document.getElementById('__popUpBG')
+    let signInPopUp
+
+    function loginRedirect() {
+      if (!!!``) location.href = '/api/google'
+    }
+
+    function showSignInPopUp(element, {
+      title,
+      message
+    }) {
+      const rect = element.getBoundingClientRect()
+      signInPopUp = document.createElement('div')
+      signInPopUp.id = '___loginPopup'
+      signInPopUp.classList.add((innerHeight - rect.bottom) > 180 ? 'bottom' : 'top')
+      if ((innerWidth - rect.right) < 280) signInPopUp.classList.add('left')
+      console.log(innerWidth - rect.right);
+      signInPopUp.innerHTML = `<span class="title">${title || 'Want to access this feature'}</span><span class="message">${message || 'Sign in to access this feature.'}</span><a href="/api/google">Sign in</a>`
+      element.appendChild(signInPopUp)
+      popUpBG.classList.add('show')
+    }
+
+    function removeSignInPopUp() {
+      popUpBG.classList.remove('show')
+      signInPopUp.remove()
+    }
+
+    document.getElementById('__popUpBG').addEventListener('click', removeSignInPopUp)
+  </script>
+</body>
+
+</html>

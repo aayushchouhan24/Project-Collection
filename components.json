@@ -3,7 +3,7 @@
     "slug": "prism-drape",
     "title": "Prism Drape",
     "desc": "Verlet cloth with a thin-film holographic shader. Grab it, throw it, drop an image on it.",
-    "repo": "prism-drape",
+    "repo": "Prism-Drape",
     "tags": [
       "Three.js",
       "GLSL",
@@ -11,10 +11,10 @@
     ]
   },
   {
-    "slug": "particles",
-    "title": "Particles",
+    "slug": "particle-morph",
+    "title": "Particle Morph",
     "desc": "40k particles flowing between a skull, a dragon, a torus knot and a sphere.",
-    "repo": "particles",
+    "repo": "Particle-Morph",
     "tags": [
       "Three.js",
       "GLSL",
@@ -25,7 +25,7 @@
     "slug": "particle-video",
     "title": "Particle Video",
     "desc": "Any video as a 3D point cloud. Upload your own and tune density, size, depth and colour.",
-    "repo": "particle-video",
+    "repo": "Particle-Video",
     "tags": [
       "Three.js",
       "GLSL",
@@ -36,7 +36,7 @@
     "slug": "hdri-street-view",
     "title": "HDRI Street View",
     "desc": "Walk between HDRI panoramas street-view style, with a crossfade and push-in.",
-    "repo": "hdri-street-view",
+    "repo": "HDRI-Street-View",
     "tags": [
       "Three.js",
       "GLSL"
@@ -46,7 +46,7 @@
     "slug": "liquid-distortion",
     "title": "Liquid Distortion",
     "desc": "Images that ripple like liquid under the cursor.",
-    "repo": "liquid-distortion",
+    "repo": "Liquid-Distortion",
     "tags": [
       "Three.js",
       "GLSL"
@@ -56,7 +56,7 @@
     "slug": "metaballs",
     "title": "Metaballs",
     "desc": "Blobby metaballs that merge and split.",
-    "repo": "metaballs",
+    "repo": "Metaballs",
     "tags": [
       "Three.js",
       "GLSL"
@@ -66,7 +66,7 @@
     "slug": "tunnel-effect",
     "title": "Tunnel Effect",
     "desc": "A tunnel effect built from the 8-bit render experiment.",
-    "repo": "tunnel-effect",
+    "repo": "Tunnel-Effect",
     "tags": [
       "Three.js",
       "GLSL"
@@ -76,7 +76,7 @@
     "slug": "text-twist",
     "title": "Text Twist",
     "desc": "Twisting 3D typography.",
-    "repo": "text-twist",
+    "repo": "Text-Twist",
     "tags": [
       "Three.js",
       "GLSL"
@@ -86,7 +86,7 @@
     "slug": "wrap-position",
     "title": "Wrap Position",
     "desc": "Objects wrapping between layouts on scroll.",
-    "repo": "wrap-position",
+    "repo": "Wrap-Position",
     "tags": [
       "Three.js"
     ]
@@ -95,7 +95,7 @@
     "slug": "bw-to-colour-brush",
     "title": "B&W to Colour Brush",
     "desc": "Paint colour back into a black-and-white image.",
-    "repo": "bw-to-colour-brush",
+    "repo": "BW-to-Colour-Brush",
     "tags": [
       "Three.js",
       "GLSL"
@@ -105,7 +105,7 @@
     "slug": "gpu-trail",
     "title": "GPU Trail",
     "desc": "A lag-free mouse trail texture for Three.js, drawn on the GPU with framebuffers.",
-    "repo": "gpu-trail",
+    "repo": "GPU-Trail",
     "tags": [
       "Three.js",
       "GLSL"
@@ -115,7 +115,7 @@
     "slug": "cloth-waving",
     "title": "Cloth Waving",
     "desc": "A Verlet cloth simulation with wind. Move the mouse over it to push the cloth.",
-    "repo": "cloth-waving",
+    "repo": "Cloth-Waving",
     "tags": [
       "Three.js",
       "GLSL"
@@ -125,7 +125,7 @@
     "slug": "svg-camera-path",
     "title": "SVG Camera Path",
     "desc": "A camera move along an SVG path on scroll, faking 3D without WebGL.",
-    "repo": "svg-camera-path",
+    "repo": "SVG-Camera-Path",
     "tags": [
       "SVG",
       "GSAP"
@@ -135,7 +135,7 @@
     "slug": "ticket-reimagined",
     "title": "Ticket Reimagined",
     "desc": "A stack of 3D event tickets that fly in, fan out and bend, with animated lights.",
-    "repo": "ticket-reimagined",
+    "repo": "Ticket-Reimagined",
     "tags": [
       "Three.js"
     ]
@@ -144,7 +144,7 @@
     "slug": "sheryians-3d-hero",
     "title": "Sheryians 3D Hero",
     "desc": "Flip transition of a 3D model for a Sheryians hero page.",
-    "repo": "sheryians-3d-hero",
+    "repo": "Sheryians-3D-Hero",
     "tags": [
       "Three.js",
       "GSAP"

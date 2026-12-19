@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>QuestEngine demo</title>
+<style>
+  body { margin: 0; height: 100vh; background: #1e1f22; color: #dbdee1; font: 14px system-ui, sans-serif; display: grid; grid-template-columns: 72px 240px 1fr; overflow: hidden; }
+  .bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 2147483647; padding: 6px; text-align: center; background: #f5c518; color: #111; font-weight: 600; font-size: 12px; }
+  .rail { background: #111214; display: grid; align-content: start; gap: 8px; padding: 12px; }
+  .rail i { width: 48px; height: 48px; border-radius: 16px; background: #2b2d31; display: block; }
+  .side { background: #2b2d31; padding: 16px; }
+  .side p { margin: 0 0 10px; color: #949ba4; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .side div { padding: 8px; border-radius: 6px; color: #b5bac1; }
+  main { padding: 24px; display: grid; align-content: end; gap: 14px; padding-bottom: 70px; }
+  .msg b { color: #fff; } .msg span { color: #949ba4; font-size: 12px; margin-left: 6px; }
+  code { background: #111214; padding: 2px 6px; border-radius: 4px; }
+</style></head>
+<body>
+<nav class="rail"><i></i><i></i><i></i><i></i></nav>
+<aside class="side"><p>Sample chat app</p><div># general</div><div># quests</div><div># dev</div></aside>
+<main>
+  <div class="msg"><b>QuestEngine</b><span>demo</span><div>This page is a stand-in for the desktop chat client. The real <code>engine.js</code> runs here against made-up quests, so you can see its panel work. Click <b>Run all</b> in the panel.</div></div>
+</main>
+<div class="bar">QuestEngine demo: the real script running in a sandbox with sample quests. No account, no server, nothing is sent anywhere.</div>
+<script src="sandbox.js"></script>
+<script src="engine.js"></script>
+</body>
+</html>
