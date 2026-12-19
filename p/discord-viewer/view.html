@@ -12,7 +12,7 @@ const SAMPLES = {
   "notes.md": `# Release notes\n\n## v2.0\n- **All file types**: code, data, docs, images, media and archives\n- Floating dock: download, copy, search, word wrap\n- Settings page with per-category toggles\n\n> Built as a Manifest V3 extension.\n\n\`\`\`bash\nnpm run build\n\`\`\`\n`,
 };
 const f = new URLSearchParams(location.search).get("f") || "bot.js";
-const media = { "screenshot.webp": "samples/screenshot.webp", "clip.mp4": "samples/clip.mp4" };
+const media = { "screenshot.webp": "samples/screenshot.webp", "clip.mp4": "https://ik.imagekit.io/technoaayush/portfolio/media/shader3-demo.mp4" };
 window.DAV_URL = media[f] ? new URL(media[f], location.href).href : `https://cdn.discordapp.com/attachments/1/2/${f}`;
 if (SAMPLES[f]) { const pre = document.createElement("pre"); pre.textContent = SAMPLES[f]; document.body.append(pre); }
 </script>
