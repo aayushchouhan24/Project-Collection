@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Scroll on SVG Path with GSAP</title>
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow-x: hidden;
+      background: black;
+    }
+
+    /* Make body tall enough for scrolling */
+    body {
+      min-height: 40000px;
+    }
+
+    .camera-viewport {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: 10;
+      background: black;
+    }
+
+    .scene-wrapper {
+      position: relative;
+      width: 1401px;
+      height: 1114px;
+      transform-origin: top left;
+      transform: scale(4);
+    }
+
+    #scene {
+      width: 1401px;
+      height: 1114px;
+      position: relative;
+      will-change: transform;
+    }
+
+    #image {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      object-fit: cover;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+
+    svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1401px;
+      height: 1114px;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+    }
+
+    path {
+      stroke-width: 11;
+      fill: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="camera-viewport">
+    <div class="scene-wrapper" id="scene-wrapper">
+      <div id="scene">
+        <img id="image" src="./bg.svg" alt="image" />
+        <svg id="pathSvg" viewBox="0 0 1401 1114">
+          <path id="path"
+          d="M576.398 123.292C576.398 123.292 253.984 142.961 193.217 435.097C132.451 727.232 184.355 743.834 261.266 815.511C297.668 849.435 410.181 906 626.229 855.802C714.464 1059.27 813.112 1218.99 939.288 1034.33C1057.07 861.95 1101.75 817.401 1195.08 818.847C1200.7 818.934 1287.2 687.597 1180.52 575.876C1042.55 431.406 626.229 391.453 525.999 617.159" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    const path = document.getElementById("path");
+    const sceneWrapper = document.getElementById("scene-wrapper");
+    const pathLength = path.getTotalLength();
+
+    let viewportWidth = window.innerWidth;
+    let viewportHeight = window.innerHeight;
+
+    const scale = 4;
+
+    function updateScene(progress) {
+      const point = path.getPointAtLength(pathLength * progress);
+      console.log(point);
+
+      // Calculate offset to center the camera viewport on the point
+      const offsetX = point.x * scale - viewportWidth / 2;
+      const offsetY = point.y * scale - viewportHeight / 2;
+
+      gsap.to(sceneWrapper, {
+        x: -offsetX,
+        y: -offsetY,
+        duration: 0.3,
+        ease: "power2.out"
+      });
+    }
+
+    ScrollTrigger.create({
+      trigger: document.body,
+      start: "top top",
+      end: "bottom bottom",
+      scrub: 0.3,
+      onUpdate: self => {
+        updateScene(self.progress);
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      viewportWidth = window.innerWidth;
+      viewportHeight = window.innerHeight;
+    });
+  </script>
+</body>
+
+</html>
