@@ -33,6 +33,18 @@
     ]
   },
   {
+    "slug": "text-from-shader",
+    "title": "Text From Shader",
+    "desc": "20,000 GPU particles that swirl into any word or shape. Push them with the mouse or your real hands on the webcam: sand, bouncy or silk feel.",
+    "repo": "TextFromShader",
+    "tags": [
+      "Three.js",
+      "GLSL",
+      "MediaPipe",
+      "Tweakpane"
+    ]
+  },
+  {
     "slug": "hdri-street-view",
     "title": "HDRI Street View",
     "desc": "Walk between HDRI panoramas street-view style, with a crossfade and push-in.",
