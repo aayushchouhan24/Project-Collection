@@ -45,6 +45,17 @@
     ]
   },
   {
+    "slug": "ar-model-card",
+    "title": "AR Studio",
+    "desc": "WebAR experience builder: pick a target image and an animated GLB, tune it in a live 3D preview, then view it on the printed image through your camera. Manga-styled; this demo keeps everything in your browser.",
+    "tags": [
+      "React",
+      "Three.js",
+      "MindAR",
+      "WebAR"
+    ]
+  },
+  {
     "slug": "hdri-street-view",
     "title": "HDRI Street View",
     "desc": "Walk between HDRI panoramas street-view style, with a crossfade and push-in.",
