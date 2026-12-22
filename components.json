@@ -34,7 +34,7 @@
   },
   {
     "slug": "text-from-shader",
-    "title": "Text From Shader",
+    "title": "Particle Text",
     "desc": "20,000 GPU particles that swirl into any word or shape. Push them with the mouse or your real hands on the webcam: sand, bouncy or silk feel.",
     "repo": "TextFromShader",
     "tags": [
